@@ -1,0 +1,21 @@
+# macOS & OS artifacts
+.DS_Store
+._*
+Thumbs.db
+
+# Editors & IDEs
+.vscode/
+.idea/
+*.swp
+*.swo
+
+# Build & release archives
+/dist/
+*.zip
+
+# Optional local dev tooling (root-anchored so assets/vendor/swiper/ stays tracked)
+/vendor/
+/node_modules/
+*.log
+.env
+.env.*

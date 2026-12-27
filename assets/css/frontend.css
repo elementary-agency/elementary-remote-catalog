@@ -1,0 +1,502 @@
+/**
+ * Elementary Remote Catalog Frontend Styles
+ * Scoped responsive carousel, card typography, inline/button Read More, and overflow isolation.
+ */
+
+/* ==========================================================================
+   1. Root Container, Overflow Isolation & Active Breakpoint Variables
+   ========================================================================== */
+.erc-carousel-root {
+	--erc-slides: var(--erc-slides-d, 3);
+	--erc-gap: var(--erc-gap-d, 24px);
+	--erc-arrow-btn-size: var(--erc-arrow-btn-d, 40px);
+	--erc-arrow-icon-size: var(--erc-arrow-icon-d, 18px);
+
+	position: relative;
+	box-sizing: border-box;
+	width: 100%;
+	max-width: min(100%, 100vw);
+	min-width: 0;
+	overflow: hidden;
+	font-family: inherit;
+}
+
+.erc-carousel-root *,
+.erc-carousel-root *::before,
+.erc-carousel-root *::after {
+	box-sizing: border-box;
+}
+
+.erc-stage {
+	position: relative;
+	width: 100%;
+	min-width: 0;
+}
+
+.erc-swiper {
+	width: 100%;
+	min-width: 0;
+	overflow: hidden;
+}
+
+/* Pre-JS Fallback Layout (prevents layout shift before Swiper initializes) */
+.erc-swiper:not(.swiper-initialized) .swiper-wrapper {
+	display: flex;
+	gap: var(--erc-gap);
+}
+
+.erc-swiper:not(.swiper-initialized) .erc-slide {
+	flex: 0 0 calc((100% - (var(--erc-slides) - 1) * var(--erc-gap)) / var(--erc-slides));
+	max-width: calc((100% - (var(--erc-slides) - 1) * var(--erc-gap)) / var(--erc-slides));
+}
+
+/* Equal-height slide cards */
+.erc-carousel-root .erc-slide {
+	height: auto;
+	display: flex;
+	min-width: 0;
+}
+
+/* ==========================================================================
+   2. Card Frame & Cover Media
+   ========================================================================== */
+.erc-card {
+	display: flex;
+	flex-direction: column;
+	width: 100%;
+	min-width: 0;
+	margin: 0;
+	padding: var(--erc-card-pad, 14px);
+	background-color: var(--erc-card-bg, #ffffff);
+	border: var(--erc-card-bw, 1px) solid var(--erc-card-border, #e5e7eb);
+	border-radius: var(--erc-card-radius, 12px);
+	transition: border-color 0.2s ease, box-shadow 0.2s ease;
+	font-family: inherit;
+}
+
+.erc-card:hover {
+	border-color: var(--erc-card-hover-border, #d1d5db);
+}
+
+.erc-card-media-link {
+	position: relative;
+	display: block;
+	width: 100%;
+	overflow: hidden;
+	border-radius: var(--erc-img-radius, 8px);
+	background-color: rgba(148, 163, 184, 0.12);
+	text-decoration: none;
+	line-height: 0;
+	flex-shrink: 0;
+}
+
+.erc-ratio-fixed .erc-card-media-link {
+	aspect-ratio: var(--erc-img-ratio, 4 / 5);
+}
+
+.erc-has-img-shadow .erc-card-media-link {
+	box-shadow: 0 6px 18px -6px rgba(15, 23, 42, 0.18);
+}
+
+.erc-card-image {
+	display: block;
+	width: 100%;
+	max-width: 100%;
+	margin: 0;
+	border: 0;
+	border-radius: 0;
+}
+
+.erc-ratio-fixed .erc-card-image {
+	height: 100%;
+	object-fit: var(--erc-img-fit, cover);
+}
+
+.erc-ratio-original .erc-card-image {
+	height: auto;
+}
+
+.erc-has-hover-zoom .erc-card-image {
+	transition: transform var(--erc-zoom-duration, 350ms) cubic-bezier(0.22, 1, 0.36, 1);
+	will-change: transform;
+}
+
+.erc-has-hover-zoom .erc-card:hover .erc-card-image,
+.erc-has-hover-zoom .erc-card-media-link:focus-visible .erc-card-image {
+	transform: scale(var(--erc-zoom-scale, 1.05));
+}
+
+/* Placeholder when a remote product has no cover image */
+.erc-card-media-empty {
+	display: flex;
+	align-items: center;
+	justify-content: center;
+	min-height: 180px;
+}
+
+.erc-card-placeholder {
+	display: inline-flex;
+	width: 40px;
+	height: 40px;
+	color: #94a3b8;
+}
+
+.erc-card-placeholder svg {
+	width: 100%;
+	height: 100%;
+}
+
+/* ==========================================================================
+   3. Card Body, Title, Excerpt & Read More Modes
+   ========================================================================== */
+.erc-card-body {
+	display: flex;
+	flex-direction: column;
+	flex: 1 1 auto;
+	min-width: 0;
+	font-family: inherit;
+}
+
+.erc-carousel-root .erc-card-title {
+	margin: var(--erc-title-mt, 14px) 0 var(--erc-title-mb, 8px);
+	padding: 0;
+	font-family: inherit;
+	font-size: var(--erc-title-size, 18px);
+	font-weight: var(--erc-title-weight, 600);
+	line-height: 1.35;
+	text-align: var(--erc-title-align, left);
+	color: var(--erc-title-color, #111827);
+	overflow-wrap: anywhere;
+}
+
+.erc-carousel-root .erc-card-title-link {
+	color: var(--erc-title-color, #111827);
+	text-decoration: none;
+	font-family: inherit;
+	font-weight: inherit;
+	transition: color 0.18s ease;
+}
+
+.erc-carousel-root .erc-card-title-link:hover,
+.erc-carousel-root .erc-card-title-link:focus-visible {
+	color: var(--erc-title-hover-color, #2563eb);
+	text-decoration: none;
+}
+
+.erc-carousel-root .erc-card-excerpt {
+	margin: 0 0 var(--erc-excerpt-mb, 12px);
+	padding: 0;
+	font-family: inherit;
+	font-size: var(--erc-excerpt-size, 14px);
+	line-height: var(--erc-excerpt-lh, 1.55);
+	text-align: var(--erc-excerpt-align, left);
+	color: var(--erc-excerpt-color, #4b5563);
+	overflow-wrap: anywhere;
+}
+
+.erc-carousel-root .erc-card-excerpt:last-child {
+	margin-bottom: 0;
+}
+
+.erc-has-line-clamp .erc-card-excerpt {
+	display: -webkit-box;
+	-webkit-box-orient: vertical;
+	-webkit-line-clamp: var(--erc-excerpt-clamp, 3);
+	overflow: hidden;
+}
+
+/* Inline Read More (Embedded at end of excerpt) */
+.erc-carousel-root .erc-readmore-inline {
+	display: inline;
+	font-family: inherit;
+	font-size: inherit;
+	font-weight: var(--erc-rm-inline-weight, 600);
+	color: var(--erc-rm-inline-color, #111827);
+	white-space: nowrap;
+	transition: color 0.18s ease;
+}
+
+.erc-carousel-root .erc-readmore-inline:hover,
+.erc-carousel-root .erc-readmore-inline:focus-visible {
+	color: var(--erc-rm-inline-hover, #2563eb);
+}
+
+.erc-rm-ul-none .erc-readmore-inline,
+.erc-rm-ul-none .erc-readmore-inline:hover {
+	text-decoration: none;
+}
+
+.erc-rm-ul-always .erc-readmore-inline,
+.erc-rm-ul-always .erc-readmore-inline:hover {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+.erc-rm-ul-hover .erc-readmore-inline {
+	text-decoration: none;
+}
+
+.erc-rm-ul-hover .erc-readmore-inline:hover,
+.erc-rm-ul-hover .erc-readmore-inline:focus-visible {
+	text-decoration: underline;
+	text-underline-offset: 2px;
+}
+
+/* Separate CTA Button Read More */
+.erc-card-actions {
+	margin-top: auto;
+	padding-top: 4px;
+	display: flex;
+}
+
+.erc-btn-align-left .erc-card-actions {
+	justify-content: flex-start;
+}
+
+.erc-btn-align-center .erc-card-actions {
+	justify-content: center;
+}
+
+.erc-btn-align-right .erc-card-actions {
+	justify-content: flex-end;
+}
+
+.erc-btn-align-stretch .erc-card-actions .erc-readmore-btn {
+	width: 100%;
+}
+
+.erc-carousel-root .erc-readmore-btn {
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	padding: var(--erc-rm-btn-py, 9px) var(--erc-rm-btn-px, 18px);
+	font-family: inherit;
+	font-size: var(--erc-rm-btn-size, 14px);
+	font-weight: var(--erc-rm-btn-weight, 600);
+	line-height: 1.3;
+	text-align: center;
+	text-decoration: none;
+	color: var(--erc-rm-btn-color, #ffffff);
+	background-color: var(--erc-rm-btn-bg, #111827);
+	border: var(--erc-rm-btn-bw, 1px) solid var(--erc-rm-btn-border, #111827);
+	border-radius: var(--erc-rm-btn-radius, 6px);
+	transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease;
+}
+
+.erc-carousel-root .erc-readmore-btn:hover,
+.erc-carousel-root .erc-readmore-btn:focus-visible {
+	color: var(--erc-rm-btn-hover-color, #ffffff);
+	background-color: var(--erc-rm-btn-hover-bg, #2563eb);
+	border-color: var(--erc-rm-btn-hover-border, #2563eb);
+	text-decoration: none;
+}
+
+/* ==========================================================================
+   4. Navigation Arrows
+   ========================================================================== */
+.erc-carousel-root .erc-nav-btn {
+	position: absolute;
+	top: 50%;
+	transform: translateY(-50%);
+	z-index: 10;
+	display: inline-flex;
+	align-items: center;
+	justify-content: center;
+	width: var(--erc-arrow-btn-size);
+	height: var(--erc-arrow-btn-size);
+	margin: 0;
+	padding: 0;
+	color: var(--erc-arrow-color, #111827);
+	background-color: var(--erc-arrow-bg, rgba(255, 255, 255, 0.92));
+	border: var(--erc-arrow-bw, 1px) solid var(--erc-arrow-border, #e5e7eb);
+	border-radius: var(--erc-arrow-radius, 40px);
+	box-shadow: 0 2px 10px rgba(15, 23, 42, 0.08);
+	cursor: pointer;
+	transition: color 0.18s ease, background-color 0.18s ease, border-color 0.18s ease, opacity 0.18s ease;
+	appearance: none;
+}
+
+.erc-carousel-root .erc-nav-btn:hover,
+.erc-carousel-root .erc-nav-btn:focus-visible {
+	color: var(--erc-arrow-hover-color, #ffffff);
+	background-color: var(--erc-arrow-hover-bg, #111827);
+	border-color: var(--erc-arrow-hover-border, #111827);
+}
+
+.erc-carousel-root .erc-nav-btn:focus-visible {
+	outline: 2px solid currentColor;
+	outline-offset: 2px;
+}
+
+.erc-carousel-root .erc-nav-icon {
+	width: var(--erc-arrow-icon-size);
+	height: var(--erc-arrow-icon-size);
+	stroke-width: var(--erc-arrow-stroke, 2);
+	flex-shrink: 0;
+	pointer-events: none;
+}
+
+/* Inside vs Outside horizontal placement */
+.erc-arrows-inside .erc-nav-prev {
+	left: var(--erc-arrow-offset, 12px);
+}
+
+.erc-arrows-inside .erc-nav-next {
+	right: var(--erc-arrow-offset, 12px);
+}
+
+.erc-arrows-outside .erc-nav-prev {
+	left: 0;
+}
+
+.erc-arrows-outside .erc-nav-next {
+	right: 0;
+}
+
+.erc-carousel-root .erc-nav-btn.swiper-button-disabled {
+	opacity: 0.35;
+	cursor: default;
+	pointer-events: none;
+}
+
+.erc-carousel-root .erc-nav-btn.swiper-button-lock {
+	display: none !important;
+}
+
+/* ==========================================================================
+   5. Pagination Dots
+   ========================================================================== */
+.erc-carousel-root .erc-pagination {
+	position: static;
+	display: flex;
+	flex-wrap: wrap;
+	align-items: center;
+	justify-content: center;
+	gap: var(--erc-dot-gap, 8px);
+	width: 100%;
+	margin-top: var(--erc-dot-mt, 20px);
+	line-height: 0;
+}
+
+.erc-carousel-root .erc-pagination.swiper-pagination-lock {
+	display: none !important;
+}
+
+.erc-carousel-root .erc-pagination .swiper-pagination-bullet {
+	width: var(--erc-dot-size, 8px);
+	height: var(--erc-dot-size, 8px);
+	margin: 0 !important;
+	border-radius: 999px;
+	background-color: var(--erc-dot-color, #cbd5e1);
+	opacity: 1;
+	cursor: pointer;
+	transition: background-color 0.2s ease, transform 0.2s ease;
+}
+
+.erc-carousel-root .erc-pagination .swiper-pagination-bullet-active {
+	background-color: var(--erc-dot-active-color, #111827);
+}
+
+/* ==========================================================================
+   6. Responsive Breakpoints (Desktop 1025+ | Tablet 768–1024 | Mobile 0–767)
+   ========================================================================== */
+
+/* Desktop: 1025px+ */
+@media (min-width: 1025px) {
+	.erc-carousel-root {
+		--erc-slides: var(--erc-slides-d, 3);
+		--erc-gap: var(--erc-gap-d, 24px);
+		--erc-arrow-btn-size: var(--erc-arrow-btn-d, 40px);
+		--erc-arrow-icon-size: var(--erc-arrow-icon-d, 18px);
+	}
+
+	.erc-arrows-d-off .erc-nav-btn {
+		display: none !important;
+	}
+
+	.erc-arrows-outside.erc-arrows-d-on .erc-stage {
+		padding-inline: calc(var(--erc-arrow-btn-d, 40px) + var(--erc-arrow-offset, 12px));
+	}
+
+	.erc-dots-d-off .erc-pagination {
+		display: none !important;
+	}
+}
+
+/* Tablet: 768px – 1024px */
+@media (min-width: 768px) and (max-width: 1024px) {
+	.erc-carousel-root {
+		--erc-slides: var(--erc-slides-t, 2);
+		--erc-gap: var(--erc-gap-t, 16px);
+		--erc-arrow-btn-size: var(--erc-arrow-btn-t, 36px);
+		--erc-arrow-icon-size: var(--erc-arrow-icon-t, 16px);
+	}
+
+	.erc-arrows-t-off .erc-nav-btn {
+		display: none !important;
+	}
+
+	.erc-arrows-outside.erc-arrows-t-on .erc-stage {
+		padding-inline: calc(var(--erc-arrow-btn-t, 36px) + var(--erc-arrow-offset, 12px));
+	}
+
+	.erc-dots-t-off .erc-pagination {
+		display: none !important;
+	}
+}
+
+/* Mobile: 0 – 767px */
+@media (max-width: 767px) {
+	.erc-carousel-root {
+		--erc-slides: var(--erc-slides-m, 1);
+		--erc-gap: var(--erc-gap-m, 12px);
+		--erc-arrow-btn-size: var(--erc-arrow-btn-m, 32px);
+		--erc-arrow-icon-size: var(--erc-arrow-icon-m, 14px);
+	}
+
+	.erc-arrows-m-off .erc-nav-btn {
+		display: none !important;
+	}
+
+	.erc-arrows-outside.erc-arrows-m-on .erc-stage {
+		padding-inline: calc(var(--erc-arrow-btn-m, 32px) + var(--erc-arrow-offset, 12px));
+	}
+
+	.erc-dots-m-off .erc-pagination {
+		display: none !important;
+	}
+}
+
+/* ==========================================================================
+   7. Editor-Only Notice & Reduced Motion Accessibility
+   ========================================================================== */
+.erc-editor-notice {
+	display: flex;
+	align-items: center;
+	justify-content: space-between;
+	flex-wrap: wrap;
+	gap: 10px;
+	padding: 12px 16px;
+	background: #f8fafc;
+	border: 1px dashed #94a3b8;
+	border-radius: 8px;
+	color: #334155;
+	font-size: 13px;
+	line-height: 1.5;
+	font-family: inherit;
+}
+
+.erc-editor-notice-link {
+	font-weight: 600;
+	color: #2563eb;
+	text-decoration: underline;
+}
+
+@media (prefers-reduced-motion: reduce) {
+	.erc-has-hover-zoom .erc-card-image,
+	.erc-card,
+	.erc-carousel-root .erc-nav-btn,
+	.erc-carousel-root .erc-readmore-btn {
+		transition: none !important;
+	}
+}
