@@ -8,7 +8,7 @@ Stable tag: 1.0.0
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
-Display cover images, titles, excerpts, and product links from a remote store in a persistent-cached, responsive carousel without API keys.
+Display remote store cover images, titles, excerpts, and product links in a persistent-cached carousel. 100% free, no API keys, no paywalls.
 
 == Description ==
 
@@ -31,9 +31,9 @@ To keep expectations clear before you install:
 * **Fault-Tolerant Persistent Storage:** Normalized product items are stored in persistent `post_meta` rather than fragile transients. If a cache cleaner flushes object or transient caches while the remote store is slow or unreachable, your showcase remains intact.
 * **Protected Against Broken Responses:** Network timeouts, non-200 HTTP responses, or malformed JSON payloads do not erase existing valid product covers. An optional safety lock also preserves existing items if the remote endpoint returns an empty array.
 * **Page-Cache Friendly Background Sync:** Synchronization runs via background WP-Cron (`4h`, `6h`, `12h`, `24h`) or manual one-click AJAX sync without blocking frontend visitors. When product data changes (verified via SHA-256 hash comparison), Elementary Remote Catalog conditionally purges supported page-cache plugins (LiteSpeed Cache, WP Rocket, W3 Total Cache, WP Super Cache, WP Fastest Cache, and SiteGround Speed Optimizer).
-* **Multi-Catalog Architecture:** Create multiple catalogs pointing to different remote stores or filtered by specific category slugs and IDs.
+* **Multi-Catalog Architecture:** Create unlimited catalogs pointing to different remote stores or filtered by specific category slugs and IDs.
 * **Valid HTML5 Cards & Inline Read More:** Accessible `<article>` card markup without nested anchor tags, theme-inherited typography (`font-family: inherit`), configurable aspect ratios (`original`, `2:3`, `3:4`, `4:5`, `1:1`, `4:3`, `3:2`, `16:9`), and three Read More modes (`Off`, `Inline`, `Separate CTA Button`).
-* **Dual Editor Support & Conditional Loading:** Use `[elementary_remote_catalog id="123"]` in Elementor or Classic Editor, or insert the native **Remote Catalog Carousel** (`elementary-remote-catalog/carousel`) Gutenberg block. Bundled Swiper assets load strictly on pages where a catalog is rendered.
+* **Dual Editor Support & Conditional Loading:** Use `[elementary_remote_catalog id="123"]` in Elementor or Classic Editor, or insert the native **Remote Catalog Carousel** (`elementary-remote-catalog/carousel`) Gutenberg block. Bundled Swiper assets load strictly on pages where a catalog is rendered (`0 KB` overhead elsewhere).
 
 = Independent Plugin Notice =
 
@@ -63,6 +63,10 @@ These requests occur only during background WP-Cron runs or when an authorized e
 5. Publish the catalog and embed `[elementary_remote_catalog id="123"]` in Elementor or Classic Editor, or select the catalog using the **Remote Catalog Carousel** block in the Block Editor.
 
 == Frequently Asked Questions ==
+
+= Is this plugin completely free or are features locked behind a Pro version? =
+
+It is 100% free and open source under GPLv2+. There is no Pro version, no paywall, no license key, and no locked settings.
 
 = Do I need to install anything on the remote store? =
 
