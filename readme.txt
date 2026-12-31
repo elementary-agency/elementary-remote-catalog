@@ -4,7 +4,7 @@ Tags: carousel, slider, storefront, catalog, swiper
 Requires at least: 6.5
 Tested up to: 7.2
 Requires PHP: 7.4
-Stable tag: 1.0.0
+Stable tag: 1.0.1
 License: GPL-2.0-or-later
 License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
@@ -86,6 +86,11 @@ No. Swiper and Elementary Remote Catalog frontend assets are enqueued strictly o
 
 == Changelog ==
 
+= 1.0.1 =
+* Added vector and PNG plugin icons for the WordPress.org plugin directory.
+* Updated the Gutenberg block editor icon and preview badge to match the Elementary brand palette (#6431f6).
+* Clarified documentation in readme.txt and README.md regarding the 100% free open-source commitment (no upsells, no paywalls and no telemetry) and read-only scope.
+
 = 1.0.0 =
 * Initial public release.
 * Fault-tolerant Store API synchronization engine with persistent `post_meta` storage, concurrency lock, SHA-256 change detection and conditional page-cache purging.
@@ -94,6 +99,9 @@ No. Swiper and Elementary Remote Catalog frontend assets are enqueued strictly o
 * Shared `[elementary_remote_catalog id="..."]` shortcode and no-build `elementary-remote-catalog/carousel` Gutenberg dynamic block (compatible up to WordPress 7.2).
 
 == Upgrade Notice ==
+
+= 1.0.1 =
+Visual branding updates for the plugin directory and block editor along with clearer documentation.
 
 = 1.0.0 =
 Initial stable release of Elementary Remote Catalog.

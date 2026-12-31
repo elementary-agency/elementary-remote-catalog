@@ -5,7 +5,7 @@
 - **WordPress.org:** https://wordpress.org/plugins/elementary-remote-catalog/
 - **Repository:** https://github.com/elementary-agency/elementary-remote-catalog
 - **Author:** [Elementary Agency](https://elementary.com.tr)
-- **Version:** 1.0.0
+- **Version:** 1.0.1
 - **Requires WordPress:** 6.5+ (Tested up to 7.2) · **Requires PHP:** 7.4+
 - **License:** [GPL-2.0-or-later](https://www.gnu.org/licenses/gpl-2.0.html)
 
