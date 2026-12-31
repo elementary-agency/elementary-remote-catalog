@@ -1,6 +1,6 @@
 <?php
 /**
- * Catalog configuration meta boxes, admin asset loader, and post save handler.
+ * Catalog configuration meta boxes, admin asset loader and post save handler.
  *
  * @package ElementaryRemoteCatalog
  */
@@ -15,7 +15,7 @@ if ( ! defined( 'ABSPATH' ) ) {
 class Elementary_RC_Admin_Meta {
 
 	/**
-	 * Registers admin meta box, asset, and save hooks.
+	 * Registers admin meta box, asset and save hooks.
 	 *
 	 * @return void
 	 */

@@ -25,7 +25,7 @@ class Elementary_RC_Block {
 	}
 
 	/**
-	 * Registers block script, inline editor styles, and dynamic render callback.
+	 * Registers block script, inline editor styles and dynamic render callback.
 	 *
 	 * @return void
 	 */
@@ -82,7 +82,7 @@ class Elementary_RC_Block {
 	}
 
 	/**
-	 * Passes catalog list, cached cover thumbnails, and UI strings to the block editor.
+	 * Passes catalog list, cached cover thumbnails and UI strings to the block editor.
 	 *
 	 * @return void
 	 */

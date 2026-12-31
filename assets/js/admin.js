@@ -1,7 +1,7 @@
 /**
  * Elementary Remote Catalog Admin UI Controller
  * Handles tabs, conditional toggles, WP Color Picker (with rgba/CSS fallback),
- * shortcode clipboard copy, and live AJAX Store API synchronization.
+ * shortcode clipboard copy and live AJAX Store API synchronization.
  */
 ( function ( $ ) {
 	'use strict';
@@ -95,7 +95,7 @@
 
 	/**
 	 * 3. Color Inputs: Initializes WP Color Picker for 3/6-digit hex values,
-	 * while preserving rgba(), transparent, #8-digit-hex, and var(--wp--preset--*) tokens.
+	 * while preserving rgba(), transparent, #8-digit-hex and var(--wp--preset--*) tokens.
 	 */
 	function initColorPickers() {
 		if ( ! $.fn.wpColorPicker ) {

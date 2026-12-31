@@ -1,6 +1,6 @@
 <?php
 /**
- * Fault-tolerant Store API synchronization, persistent meta storage, WP-Cron, and smart cache purge.
+ * Fault-tolerant Store API synchronization, persistent meta storage, WP-Cron and smart cache purge.
  *
  * @package ElementaryRemoteCatalog
  */
@@ -30,7 +30,7 @@ class Elementary_RC_Sync {
 	const META_SYNC = '_elementary_rc_sync_meta';
 
 	/**
-	 * Registers cron, AJAX, and fallback admin-post hooks.
+	 * Registers cron, AJAX and fallback admin-post hooks.
 	 *
 	 * @return void
 	 */
@@ -166,7 +166,7 @@ class Elementary_RC_Sync {
 	/**
 	 * Synchronizes a single catalog from its configured remote Store API endpoint.
 	 *
-	 * Preserves valid cached `_elementary_rc_items` on network, HTTP, or JSON errors.
+	 * Preserves valid cached `_elementary_rc_items` on network, HTTP or JSON errors.
 	 *
 	 * @param int $catalog_id Catalog post ID.
 	 * @return array<string, mixed> Sync result metadata.
@@ -543,7 +543,7 @@ class Elementary_RC_Sync {
 	}
 
 	/**
-	 * Strips HTML tags, decodes HTML entities, and collapses whitespace into clean plain text.
+	 * Strips HTML tags, decodes HTML entities and collapses whitespace into clean plain text.
 	 *
 	 * @param mixed $raw Raw HTML/entity text from Store API.
 	 * @return string

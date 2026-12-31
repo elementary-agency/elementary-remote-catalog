@@ -1,6 +1,6 @@
 <?php
 /**
- * Central defaults, validation, and sanitization helpers.
+ * Central defaults, validation and sanitization helpers.
  *
  * @package ElementaryRemoteCatalog
  */

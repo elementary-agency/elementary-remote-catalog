@@ -2,7 +2,7 @@
 /**
  * Plugin Name:       Elementary Remote Catalog – Store Product Carousel
  * Plugin URI:        https://github.com/elementary-agency/elementary-remote-catalog
- * Description:       Displays cover images, clean titles, short descriptions, and product links from a remote public store endpoint in a persistent-cached, responsive carousel without API keys. Independent plugin; not affiliated with WooCommerce or Automattic.
+ * Description:       Displays cover images, clean titles, short descriptions and product links from a remote public store endpoint in a persistent-cached, responsive carousel without API keys. Independent plugin; not affiliated with WooCommerce or Automattic.
  * Version:           1.0.0
  * Requires at least: 6.5
  * Requires PHP:      7.4
