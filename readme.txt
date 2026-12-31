@@ -6,13 +6,24 @@ Tested up to: 7.2
 Requires PHP: 7.4
 Stable tag: 1.0.0
 License: GPL-2.0-or-later
-License URI: [https://www.gnu.org/licenses/gpl-2.0.html](https://www.gnu.org/licenses/gpl-2.0.html)
+License URI: https://www.gnu.org/licenses/gpl-2.0.html
 
 Display cover images, titles, excerpts, and product links from a remote store in a persistent-cached, responsive carousel without API keys.
 
 == Description ==
 
 **Elementary Remote Catalog** bridges a main WordPress site with a separate storefront running on a subdomain or an external domain. It fetches product cover images, clean titles, short descriptions, and product permalinks from a public read-only Store API endpoint and renders them inside an isolated, responsive carousel.
+
+= 100% Free & Open Source — No Upsells, No Paywalls =
+
+Elementary Remote Catalog is completely free and open source under the GPLv2+ license. There is no "Pro" version, no locked settings, no nagging upgrade banners in your WordPress dashboard, no account registration, and no telemetry or tracking. Every feature—including unlimited catalogs, background WP-Cron sync, conditional page-cache purging, responsive D/T/M controls, full color/typography styling, Elementor shortcode support, and the Gutenberg block—is unlocked out of the box.
+
+= What This Plugin Is (and Is Not) =
+
+To keep expectations clear before you install:
+
+* **What it does:** Fetches public product cover images, clean titles, short descriptions, and product links from a remote storefront's public Store API and displays them in a fast, fault-tolerant carousel that links visitors back to the remote store.
+* **What it does not do:** It does not import products into your local database, copy images to your Media Library, sync prices/stock/orders, or provide a cross-domain shopping cart or checkout. It is purposefully built as a lightweight, read-only remote showcase bridge.
 
 = Key Features =
 
@@ -41,14 +52,14 @@ These requests occur only during background WP-Cron runs or when an authorized e
 
 = Bundled Third-Party Libraries =
 
-* **Swiper** (v11, `assets/vendor/swiper/`): Copyright (c) 2019 Vladimir Kharlampidi. Licensed under the MIT License. Website: [https://swiperjs.com](https://swiperjs.com) — Source repository: [https://github.com/nolimits4web/swiper](https://github.com/nolimits4web/swiper)
+* **Swiper** (v11, `assets/vendor/swiper/`): Copyright (c) 2019 Vladimir Kharlampidi. Licensed under the MIT License. Website: https://swiperjs.com — Source repository: https://github.com/nolimits4web/swiper
 
 == Installation ==
 
 1. Upload the `elementary-remote-catalog` folder to `/wp-content/plugins/` or install `elementary-remote-catalog.zip` via **Plugins -> Add New Plugin -> Upload Plugin**.
 2. Activate **Elementary Remote Catalog – Store Product Carousel** through the **Plugins** screen in WordPress.
 3. Navigate to **Remote Catalog -> Add New Catalog**.
-4. Enter your target store base URL (for example, `[https://events.example.com](https://events.example.com)`), configure optional category slugs or IDs, and click **Sync Now** to preview fetched covers.
+4. Enter your target store base URL (for example, `https://events.example.com`), configure optional category slugs or IDs, and click **Sync Now** to preview fetched covers.
 5. Publish the catalog and embed `[elementary_remote_catalog id="123"]` in Elementor or Classic Editor, or select the catalog using the **Remote Catalog Carousel** block in the Block Editor.
 
 == Frequently Asked Questions ==
