@@ -237,7 +237,7 @@ class Elementary_RC_Block {
 			width: 26px;
 			height: 26px;
 			border-radius: 6px;
-			background: #0f172a;
+			background: #6431f6;
 			color: #ffffff;
 			flex-shrink: 0;
 		}

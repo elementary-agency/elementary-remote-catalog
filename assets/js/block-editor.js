@@ -24,24 +24,73 @@
 	var i18n = data.i18n || {};
 
 	/**
-	 * Block SVG icon (carousel cards).
+	 * Builds the brand carousel SVG icon in the requested color.
+	 *
+	 * @param {string} color Hex color for strokes and fills.
+	 * @return {Object} React/WP element.
 	 */
-	var blockIcon = el(
-		'svg',
-		{
-			viewBox: '0 0 24 24',
-			width: '24',
-			height: '24',
-			fill: 'none',
-			stroke: 'currentColor',
-			strokeWidth: '1.8',
-			strokeLinecap: 'round',
-			strokeLinejoin: 'round',
-		},
-		el( 'rect', { x: '6', y: '4', width: '12', height: '16', rx: '2' } ),
-		el( 'path', { d: 'M3 7v10' } ),
-		el( 'path', { d: 'M21 7v10' } )
-	);
+	function createBrandIcon( color ) {
+		return el(
+			'svg',
+			{
+				xmlns: 'http://www.w3.org/2000/svg',
+				viewBox: '0 0 24 24',
+				width: '24',
+				height: '24',
+			},
+			el( 'rect', {
+				x: '2.25',
+				y: '5',
+				width: '3.75',
+				height: '9',
+				rx: '1',
+				fill: 'none',
+				stroke: color,
+				strokeWidth: '1.5',
+			} ),
+			el( 'rect', {
+				x: '8',
+				y: '3',
+				width: '8',
+				height: '13',
+				rx: '2',
+				fill: color,
+			} ),
+			el( 'rect', {
+				x: '18',
+				y: '5',
+				width: '3.75',
+				height: '9',
+				rx: '1',
+				fill: 'none',
+				stroke: color,
+				strokeWidth: '1.5',
+			} ),
+			el( 'circle', {
+				cx: '7.75',
+				cy: '19.5',
+				r: '0.85',
+				fill: color,
+			} ),
+			el( 'rect', {
+				x: '10',
+				y: '18.75',
+				width: '4',
+				height: '1.5',
+				rx: '0.75',
+				fill: color,
+			} ),
+			el( 'circle', {
+				cx: '16.25',
+				cy: '19.5',
+				r: '0.85',
+				fill: color,
+			} )
+		);
+	}
+
+	var blockIcon = createBrandIcon( '#6431f6' );
+	var badgeIcon = createBrandIcon( '#FFFFFF' );
 
 	/**
 	 * Looks up a catalog metadata object by numeric ID.
@@ -291,7 +340,7 @@
 							el(
 								'div',
 								{ className: 'erc-block-title-wrap' },
-								el( 'span', { className: 'erc-block-brand' }, blockIcon ),
+								el( 'span', { className: 'erc-block-brand' }, badgeIcon ),
 								el( 'strong', { className: 'erc-block-title' }, selectedCatalog.title ),
 								selectedCatalog.postStatus !== 'publish'
 									? el(
